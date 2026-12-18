@@ -19,17 +19,15 @@ $$\lim_{x\to 0}\frac{e^{3x}-1}{x}$$`,
   solution: String.raw`\(t=3x\)로 놓으면 \(\dfrac{e^{3x}-1}{x}=3\cdot\dfrac{e^{t}-1}{t}\)이고,
 \(x\to0\)일 때 \(\dfrac{e^{t}-1}{t}\to1\)이므로 구하는 값은 \(3\)이다. 정답은 ③.`
 },
-{
-  date: '2026-12-18',
-  source: '예시 문제 (삭제하세요)',
-  type: 'short',
-  points: 3,
-  q: String.raw`그림과 같이 직선 \(y=2x+1\)과 \(x\)축, \(y\)축 및 직선 \(x=3\)으로 둘러싸인 부분의 넓이를 구하시오. [3점]
-$$\int_{0}^{3}(2x+1)\,dx$$`,
-  fig: {x:[-0.8,3.8],y:[-1,8],h:260,curves:[{f:x=>2*x+1}],shade:{f:x=>2*x+1,a:0,b:3},segs:[[3,0,3,7,1]],
-        tex:[[3,0,'3',-50,0],[0,1,'1',-100,-50],[3.1,7,'y=2x+1',0,-50]]},
-  answer: 12,
-  solution: String.raw`$$\int_{0}^{3}(2x+1)\,dx=\Big[x^{2}+x\Big]_{0}^{3}=9+3=12$$
-따라서 정답은 \(12\).`
-}
+{ date:'2026-12-18', type:'mc', points:4,
+    source:'2026 수능 9월 모평 12번의 변형',
+    q:String.raw`상수 \(a\ (a>1)\)과 양수 \(t\)에 대하여 곡선 \(y=a^{x}\)과 두 직선 \(x=t,\ x=2t\)가 만나는 점을 각각 A, B라 하고, 점 B에서 \(x\)축에 내린 수선의 발을 C라 하자. \(\overline{\mathrm{AB}}=\overline{\mathrm{AC}}\)이고 삼각형 ACB의 넓이가 10일 때, \(t\)의 값은?`,
+    choices:[String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(7\)`],
+    answer:3,
+    solution:String.raw`A\((t,\,a^{t})\), B\((2t,\,a^{2t})\), C\((2t,\,0)\)이다.<br>
+\(\overline{\mathrm{AB}}=\overline{\mathrm{AC}}\)이므로 점 A는 선분 BC의 수직이등분선 위에 있다. 따라서 A의 \(y\)좌표는 B의 \(y\)좌표의 절반이다.<br>
+\(a^{2t}=2a^{t}\)에서 \(a^{t}>0\)이므로 \(a^{t}=2\), 즉 \(\overline{\mathrm{BC}}=a^{2t}=4\)이다.<br>
+점 A에서 직선 BC까지의 거리는 \(2t-t=t\)이므로 삼각형 ACB의 넓이는
+$$\frac{1}{2}\times 4\times t=2t=10$$
+따라서 \(t=5\)이다.` }
 ];
