@@ -8,6 +8,19 @@
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
    {
+  date: '2026-12-15',
+  type: 'mc',
+  source: '2027 수능 6월 모평<br>확률과 통계 25번의 변형',
+  q: `두 사건 \\(A,\\ B\\)에 대하여
+$$\\mathrm{P}(A\\cap B)=\\dfrac{1}{3},\\quad \\mathrm{P}(A\\cap B^{C})=\\dfrac{1}{3}$$
+일 때, \\(\\mathrm{P}(A^{C})\\)의 값은?`,
+  choices: ['\\(\\dfrac{1}{6}\\)', '\\(\\dfrac{1}{3}\\)', '\\(\\dfrac{1}{2}\\)', '\\(\\dfrac{2}{3}\\)', '\\(\\dfrac{5}{6}\\)'],
+  answer: 2,
+  solution: `$$\\mathrm{P}(A)=\\mathrm{P}(A\\cap B)+\\mathrm{P}(A\\cap B^{C})=\\dfrac{1}{3}+\\dfrac{1}{3}=\\dfrac{2}{3}$$
+  $$\\mathrm{P}(A^{C})=1-\\mathrm{P}(A)=1-\\dfrac{2}{3}=\\dfrac{1}{3}$$
+  정답: ②`
+},
+   {
   date: '2026-12-16',
   type: 'sub',
   source: '2026 수능<br>6번의 변형',
