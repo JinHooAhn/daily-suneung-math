@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>데일리 수능 수학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FA;--card:#FFFFFF;--ink:#1B2430;--mute:#5B6778;--grid:#E1E7EE;--axis:#8A96A6;--curve:#1F5FBF;--curve2:#2E8B57;--shade:rgba(0,0,0,.1);--pt:#C0392B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121821;--card:#1A2230;--ink:#E6ECF3;--mute:#9AA7B8;--grid:#2A3444;--axis:#6E7B8D;--curve:#6EA8FF;--curve2:#5CCB8F;--shade:rgba(255,255,255,.13);--pt:#FF7A6B;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",Georgia,"Apple SD Gothic Neo",serif;line-height:1.75}
+main{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
+h1{font-size:1.4rem;font-weight:600;margin:0}
+.sub{font-size:.85rem;color:var(--mute)}
+.nav{display:flex;gap:.4rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:.35rem .9rem;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--curve)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--curve);outline-offset:2px}
+button.main{background:var(--curve);border-color:var(--curve);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.main{color:#10161f}}
+section{position:relative;background:var(--card);border-radius:10px;padding:1.5rem 1.5rem 1.25rem;margin-bottom:1.25rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+h2{font-size:1rem;color:var(--mute);font-weight:400;margin:0 0 .5rem}
+.src{font-size:.74rem;color:var(--mute);text-align:right;line-height:1.4;max-width:55%}
+.q{font-size:1.08rem;overflow-x:auto}
+svg.plot{display:block;width:100%;height:auto}
+.plot text{font-family:"Times New Roman",serif;font-style:italic;fill:var(--ink);font-size:14px}
+.pw{position:relative;margin-top:1rem}
+.ml{position:absolute;color:var(--ink);font-size:.92rem;line-height:1;white-space:nowrap;padding:.3em}
+.ch{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.ch button{font-size:1.02rem;padding:.4rem 1rem}
+.ch button.sel{border-color:var(--curve);box-shadow:inset 0 0 0 1px var(--curve)}
+.ch button.ok{border-color:var(--curve2);box-shadow:inset 0 0 0 2px var(--curve2)}
+.ch button.no{border-color:var(--pt);box-shadow:inset 0 0 0 2px var(--pt)}
+.ans{display:flex;align-items:center;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap}
+.ans input{width:5.5rem;font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.2em;padding:.3rem;color:var(--ink);background:var(--bg);border:1px solid var(--axis);border-radius:8px}
+.hint{font-size:.8rem;color:var(--mute)}
+.act{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;align-items:center}
+.res{font-weight:600}.res.ok{color:var(--curve2)}.res.no{color:var(--pt)}
+.sol{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--grid);overflow-x:auto}
+.sol h3{font-size:.95rem;margin:0 0 .4rem;color:var(--mute);font-weight:400}
+.memo{margin-top:1.2rem;border-top:1px solid var(--grid);padding-top:1rem}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem;align-items:center}
+.tools button{padding:.25rem .7rem;font-size:.88rem}
+.tools button.on{border-color:var(--curve);box-shadow:inset 0 0 0 1px var(--curve)}
+.sw{width:1.5rem;height:1.5rem;padding:0!important;border-radius:50%!important}
+.paper{background-color:#fff;background-image:linear-gradient(#E1E7EE 1px,transparent 1px),linear-gradient(90deg,#E1E7EE 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--grid);border-radius:8px}
+#cv{display:block;width:100%;height:340px;touch-action:none;cursor:crosshair}
+.memo textarea{width:100%;box-sizing:border-box;margin-top:.6rem;min-height:4.5rem;resize:vertical;font:inherit;font-size:.95rem;color:#1B2430;padding:.6rem .8rem}
+.empty{text-align:center;color:var(--mute);padding:3rem 1rem}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+<script src="problems.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ── 그래프 (샘플 렌더링과 동일) ── */
+function plot(id,o){
+  const W=560,P=24,[x0,x1]=o.x,[y0,y1]=o.y;
+  const H=o.eq?Math.round((W-2*P)*(y1-y0)/(x1-x0)+2*P):(o.h||300);
+  const sx=x=>P+(x-x0)/(x1-x0)*(W-2*P), sy=y=>H-P-(y-y0)/(y1-y0)*(H-2*P), mk='ar'+id;
+  let s=`<defs><marker id="${mk}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L10 5L0 9L2.5 5Z" style="fill:var(--ink)"/></marker></defs>`;
+  const ln=(a,b,c,d,dash,arr)=>s+=`<line x1="${sx(a)}" y1="${sy(b)}" x2="${sx(c)}" y2="${sy(d)}" style="stroke:var(--ink);stroke-width:${dash?0.9:1.1}${dash?';stroke-dasharray:4 3':''}" ${arr?`marker-end="url(#${mk})"`:''}/>`;
+  if(o.shade){const {f,g=()=>0,a,b}=o.shade,N=200;let d='';
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N;d+=(i?'L':'M')+sx(x)+' '+sy(f(x));}
+    for(let i=N;i>=0;i--){const x=a+(b-a)*i/N;d+='L'+sx(x)+' '+sy(g(x));}
+    s+=`<path d="${d}Z" style="fill:var(--shade)"/>`;}
+  if(!o.noax){ln(x0,0,x1,0,0,1); ln(0,y0,0,y1,0,1);}
+  (o.segs||[]).forEach(g=>ln(...g));
+  (o.curves||[]).forEach(c=>{const N=900,[t0,t1]=c.t||[x0,x1],F=c.p||(t=>[t,c.f(t)]);let d='',pen=false;
+    for(let i=0;i<=N;i++){const [x,y]=F(t0+(t1-t0)*i/N);
+      if(!isFinite(y)||x<x0||x>x1||y<y0||y>y1){pen=false;continue;}
+      d+=(pen?'L':'M')+sx(x).toFixed(2)+' '+sy(y).toFixed(2);pen=true;}
+    s+=`<path d="${d}" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;});
+  (o.ra||[]).forEach(([x,y,ux,uy,vx,vy])=>{const X=sx(x),Y=sy(y),q=9;
+    s+=`<path d="M${X+ux*q} ${Y-uy*q}L${X+(ux+vx)*q} ${Y-(uy+vy)*q}L${X+vx*q} ${Y-vy*q}" style="fill:none;stroke:var(--ink);stroke-width:1"/>`;});
+  (o.pts||[]).forEach(p=>s+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="3" style="fill:var(--ink)"/>`);
+  (o.holes||[]).forEach(p=>s+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="3.5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3"/>`);
+  const ax=o.ax||['x','y'];
+  const T=[...(o.noax?[]:[[x1,0,ax[0],-100,0],[0,y1,ax[1],-100,0],[0,0,'\\mathrm{O}',-100,0]]),...(o.tex||[])];
+  const tex=T.map(([x,y,t,a=-50,b=-50])=>`<span class="ml" style="left:${sx(x)/W*100}%;top:${sy(y)/H*100}%;transform:translate(${a}%,${b}%)">\\(${t}\\)</span>`).join('');
+  return `<div class="pw"><svg class="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>${tex}</div>`;
+}
+
+/* ── 유틸 ── */
+const $=(s,r=document)=>r.querySelector(s);
+const L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+const list=(window.PROBLEMS||[]).filter(p=>p.date<=today).sort((a,b)=>a.date<b.date?-1:1);
+const tx=el=>{window.MathJax&&MathJax.typesetPromise?MathJax.typesetPromise([el]):setTimeout(()=>tx(el),120)};
+const CIR=['①','②','③','④','⑤'];
+const dayBefore=d=>new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);
+const rec=()=>L('dm:rec')||{};
+function streak(){const r=rec();let d=r[today]?today:dayBefore(today),n=0;while(r[d]){n++;d=dayBefore(d)}return n}
+
+/* ── 화면 ── */
+function show(){
+  const app=$('#app'),h=decodeURIComponent(location.hash.slice(1));
+  let i=list.findIndex(p=>p.date===h); if(i<0)i=list.length-1;
+  const head=`<header><div><h1>데일리 수능 수학</h1><div class="sub">${today} · 연속 ${streak()}일</div></div>
+    <div class="nav"><button id="pv" ${i<=0?'disabled':''} aria-label="이전 문제">이전</button><button id="nx" ${i>=list.length-1?'disabled':''} aria-label="다음 문제">다음</button></div></header>`;
+  if(i<0){app.innerHTML=head+`<section class="empty">아직 공개된 문제가 없습니다.<br>problems.js에 문제를 추가하세요.</section>`;return}
+  const p=list[i],key='dm:'+p.date,done=rec()[p.date];
+  const fig=p.fig?plot('fig',p.fig):(p.svg?`<div class="pw">${p.svg}</div>`:'');
+  const input=p.type==='mc'
+    ?`<div class="ch" id="ch">${p.choices.map((c,k)=>`<button data-k="${k+1}">${CIR[k]} ${c}</button>`).join('')}</div>`
+    :`<div class="ans"><input id="in" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="정답 입력"><span class="hint">0 이상 999 이하의 정수</span></div>`;
+  app.innerHTML=head+`<section>
+    <div class="top"><h2>${p.type==='mc'?'객관식':'주관식'}${p.points?' · '+p.points+'점':''}</h2><div class="src">${p.source||''}</div></div>
+    <div class="q">${p.q}</div>${fig}${input}
+    <div class="act"><button class="main" id="sub">제출</button><button id="memoBtn">메모하기</button><button id="rst" hidden>다시 풀기</button><span class="res" id="res"></span></div>
+    <div class="sol" id="sol" hidden><h3>풀이</h3>${p.solution||'풀이가 아직 없습니다.'}</div>
+    <div class="memo" id="memo" hidden>
+      <div class="tools"><button class="sw on" data-c="#1B2430" style="background:#1B2430" aria-label="검정"></button><button class="sw" data-c="#1F5FBF" style="background:#1F5FBF" aria-label="파랑"></button><button class="sw" data-c="#C0392B" style="background:#C0392B" aria-label="빨강"></button>
+        <button id="er">지우개</button><button id="un">되돌리기</button><button id="cl">모두 지우기</button></div>
+      <div class="paper"><canvas id="cv"></canvas></div>
+      <textarea id="tx" class="paper" placeholder="알아낸 값을 적어두세요. 예: k = 10"></textarea>
+    </div></section>`;
+  $('#pv').onclick=()=>location.hash=list[i-1].date;
+  $('#nx').onclick=()=>location.hash=list[i+1].date;
+
+  let sel=0;
+  const lock=(a,ok)=>{
+    $('#sub').hidden=true;$('#rst').hidden=false;$('#sol').hidden=false;
+    const r=$('#res');r.className='res '+(ok?'ok':'no');r.textContent=ok?'정답입니다.':'오답입니다. 정답은 '+(p.type==='mc'?CIR[p.answer-1]:p.answer)+'.';
+    if(p.type==='mc')document.querySelectorAll('#ch button').forEach(b=>{b.disabled=true;const k=+b.dataset.k;b.classList.toggle('ok',k===p.answer);b.classList.toggle('no',k===a&&!ok)});
+    else{$('#in').value=a;$('#in').disabled=true}
+  };
+  if(p.type==='mc')$('#ch').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sel=+b.dataset.k;
+    document.querySelectorAll('#ch button').forEach(x=>x.classList.toggle('sel',x===b))};
+  else{$('#in').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,3);
+    $('#in').onkeydown=e=>{if(e.key==='Enter')$('#sub').click()}}
+  $('#sub').onclick=()=>{
+    const a=p.type==='mc'?sel:($('#in').value===''?-1:+$('#in').value);
+    if(a<0||(p.type==='mc'&&!a)){$('#res').className='res no';$('#res').textContent=p.type==='mc'?'보기를 선택하세요.':'답을 입력하세요.';return}
+    const ok=a===p.answer,r=rec();r[p.date]={a,ok};S('dm:rec',r);lock(a,ok);
+    $('.sub').textContent=`${today} · 연속 ${streak()}일`;tx($('#sol'));};
+  $('#rst').onclick=()=>{const r=rec();delete r[p.date];S('dm:rec',r);show()};
+  if(done)lock(done.a,done.ok);
+
+  $('#memoBtn').onclick=()=>{const m=$('#memo');m.hidden=!m.hidden;if(!m.hidden&&!m.dataset.on){m.dataset.on=1;memo(key)}};
+  tx(app);
+}
+
+/* ── 메모(낙서장) ── */
+function memo(key){
+  const cv=$('#cv'),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.lineCap='round';ctx.lineJoin='round';
+  const img=L(key+':img');if(img){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,w,h);im.src=img}
+  const t=$('#tx');t.value=L(key+':txt')||'';t.oninput=()=>S(key+':txt',t.value);
+  let col='#1B2430',er=false,on=false,last,hist=[];
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const save=()=>S(key+':img',cv.toDataURL());
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);hist.push(ctx.getImageData(0,0,cv.width,cv.height));if(hist.length>15)hist.shift();on=true;last=pos(e);seg(last,last)};
+  const seg=(a,b)=>{ctx.globalCompositeOperation=er?'destination-out':'source-over';ctx.strokeStyle=col;ctx.lineWidth=er?18:2.2;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()};
+  cv.onpointermove=e=>{if(!on)return;const c=pos(e);seg(last,c);last=c};
+  cv.onpointerup=cv.onpointercancel=()=>{if(on){on=false;save()}};
+  document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;er=false;$('#er').classList.remove('on');document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#er').onclick=e=>{er=!er;e.target.classList.toggle('on',er)};
+  $('#un').onclick=()=>{const d=hist.pop();if(!d)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.putImageData(d,0,0);ctx.restore();save()};
+  $('#cl').onclick=()=>{hist.push(ctx.getImageData(0,0,cv.width,cv.height));ctx.clearRect(0,0,w,h);save()};
+}
+
+addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
