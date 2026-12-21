@@ -10,7 +10,7 @@ window.PROBLEMS = [
    {
     date: '2026-12-21',
     type: 'mc',
-    source: '2027 수능 공통 4번',
+    source: '2027 수능 <br> 공통 4번의 변형',
     q: String.raw`함수 \(y=f(x)\)의 그래프가 그림과 같다.
       {fig}
       \(\displaystyle\lim_{x\to 0+}f(x)+\lim_{x\to 1-}f(x)\)의 값은?`,
@@ -62,7 +62,7 @@ $$\frac{1}{2}\cdot 12\cdot\sqrt{x^{2}-36}=6\sqrt{x^{2}-36}$$
    {
   date: '2026-12-15',
   type: 'mc',
-  source: '2027 수능 6월 모평<br>확률과 통계 25번의 변형',
+  source: '2027 6월 모평<br>확률과 통계 25번의 변형',
   q: `두 사건 \\(A,\\ B\\)에 대하여
 $$\\mathrm{P}(A\\cap B)=\\dfrac{1}{3},\\quad \\mathrm{P}(A\\cap B^{C})=\\dfrac{1}{3}$$
 일 때, \\(\\mathrm{P}(A^{C})\\)의 값은?`,
@@ -91,7 +91,7 @@ $$\\log_{a}b=3,\\quad \\log_{3}\\dfrac{b}{a}=4$$
 {
  date: '2026-12-17',
   type: 'mc',
-  source: '2026 수능 6월 모평<br>공통 9번의 변형',
+  source: '2026 6월 모평<br>공통 9번의 변형',
   q: `함수 \\(f(x)=x^{2}+ax\\)에 대하여
 $$\\int_{-3}^{3}(x+1)f(x)\\,dx=72+\\int_{-3}^{3}f(x)\\,dx$$
 일 때, 상수 \\(a\\)의 값은?`,
@@ -106,7 +106,7 @@ $$\\int_{-3}^{3}(x+1)f(x)\\,dx=72+\\int_{-3}^{3}f(x)\\,dx$$
   따라서 \\(a=4\\)<br>정답: ④`
 },
 { date:'2026-12-18', type:'mc', points:4,
-    source:'2026 수능 9월 모평 12번의 변형',
+    source:'2026 9월 모평 <br> 12번의 변형',
     q:String.raw`상수 \(a\ (a>1)\)과 양수 \(t\)에 대하여 곡선 \(y=a^{x}\)과 두 직선 \(x=t,\ x=2t\)가 만나는 점을 각각 A, B라 하고, 점 B에서 \(x\)축에 내린 수선의 발을 C라 하자. \(\overline{\mathrm{AB}}=\overline{\mathrm{AC}}\)이고 삼각형 ACB의 넓이가 10일 때, \(t\)의 값은?`,
     choices:[String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(7\)`],
     answer:3,
