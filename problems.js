@@ -13,8 +13,7 @@ window.PROBLEMS = [
     source: '2027 수능 공통 4번',
     q: String.raw`함수 \(y=f(x)\)의 그래프가 그림과 같다.
       {fig}
-      $$\lim_{x\to 0+}f(x)+\lim_{x\to 1-}f(x)$$
-      의 값은?`,
+      $$\lim_{x\to 0+}f(x)+\lim_{x\to 1-}f(x)$$의 값은?`,
     choices: ['1', '2', '3', '4', '5'],
     answer: 2,   // 보기 번호
     solution: String.raw`주어진 함수의 그래프에서
