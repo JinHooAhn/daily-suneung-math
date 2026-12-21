@@ -110,17 +110,19 @@ $$\\int_{-3}^{3}(x+1)f(x)\\,dx=72+\\int_{-3}^{3}f(x)\\,dx$$
     q:String.raw`상수 \(a\ (a>1)\)과 양수 \(t\)에 대하여 곡선 \(y=a^{x}\)과 두 직선 \(x=t,\ x=2t\)가 만나는 점을 각각 A, B라 하고, 점 B에서 \(x\)축에 내린 수선의 발을 C라 하자. \(\overline{\mathrm{AB}}=\overline{\mathrm{AC}}\)이고 삼각형 ACB의 넓이가 10일 때, \(t\)의 값은?`,
     choices:[String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(7\)`],
     answer:3,
-    solution:String.raw`A\((t,\,a^{t})\), B\((2t,\,a^{2t})\), C\((2t,\,0)\)이다.<br>
+    solution: String.raw`{fig1}
+A\((t,\,a^{t})\), B\((2t,\,a^{2t})\), C\((2t,\,0)\)이다.<br>
 \(\overline{\mathrm{AB}}=\overline{\mathrm{AC}}\)이므로 점 A는 선분 BC의 수직이등분선 위에 있다. 따라서 A의 \(y\)좌표는 B의 \(y\)좌표의 절반이다.<br>
 \(a^{2t}=2a^{t}\)에서 \(a^{t}>0\)이므로 \(a^{t}=2\), 즉 \(\overline{\mathrm{BC}}=a^{2t}=4\)이다.<br>
 점 A에서 직선 BC까지의 거리는 \(2t-t=t\)이므로 삼각형 ACB의 넓이는
 $$\frac{1}{2}\times 4\times t=2t=10$$
 따라서 \(t=5\)이다.`,
-solFig:{x:[-1,12], y:[-0.8,4.8], h:280,
+solFigs: [
+  { x:[-1,12], y:[-0.8,4.8], h:280,
     curves:[{f:x=>Math.pow(2,x/5)}],
     segs:[[10,0,10,4],[5,2,10,4],[5,2,10,0],[5,0,5,2,1]],
     pts:[[5,2],[10,4]],
     tex:[[5,2,'\\mathrm{A}',-120,-110],[10,4,'\\mathrm{B}',-120,-100],[10,0,'\\mathrm{C}',10,0],
          [5,0,'t',-50,0],[10,0,'2t',-110,0],[11.2,3.8,'y=a^{x}',0,-50]]}
-}
+],
 ];
