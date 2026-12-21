@@ -127,6 +127,12 @@ function show(){
   if(i<0){app.innerHTML=head+`<section class="empty">아직 공개된 문제가 없습니다.<br>problems.js에 문제를 추가하세요.</section>`;return}
   const p=list[i],key='dm:'+p.date,done=rec()[p.date];
   const fig=p.fig?plot('fig',p.fig):(p.svg?`<div class="pw">${p.svg}</div>`:'');
+  /* 풀이: {fig}는 문제 그림, {fig1} {fig2} …는 solFigs의 순서 */
+  const sol=(p.solution||'풀이가 아직 없습니다.').replace(/\{fig(\d*)\}/g,(m,n,pos)=>{
+    const f=n?(p.solFigs||[])[n-1]:(p.fig||p.svg);
+    if(!f)return m;
+    return typeof f==='string'?`<div class="pw">${f}</div>`:plot('sfig'+pos,f);
+  });
   const input=p.type==='mc'
     ?`<div class="ch" id="ch">${p.choices.map((c,k)=>`<button data-k="${k+1}">${CIR[k]} ${c}</button>`).join('')}</div>`
     :`<div class="ans"><input id="in" readonly inputmode="none" autocomplete="off" aria-label="정답 입력"><span class="hint">0 이상 999 이하의 정수</span></div>
@@ -135,7 +141,7 @@ function show(){
     <div class="top"><h2>${p.type==='mc'?'객관식':'주관식'}</h2><div class="src">${p.source||''}</div></div>
     <div class="q">${p.q.includes('{fig}')?p.q.replace('{fig}',()=>fig):p.q+fig}</div>${input}
     <div class="act"><button class="main" id="sub">제출</button><button id="memoBtn">메모하기</button><button id="rst" hidden>다시 풀기</button><span class="res" id="res"></span></div>
-    <div class="sol" id="sol" hidden><h3>풀이</h3>${p.solution||'풀이가 아직 없습니다.'}</div>
+    <div class="sol" id="sol" hidden><h3>풀이</h3>${sol}</div>
     <div class="memo" id="memo" hidden>
       <div class="tools"><button class="sw on" data-c="#1B2430" style="background:#1B2430" aria-label="검정"></button><button class="sw" data-c="#1F5FBF" style="background:#1F5FBF" aria-label="파랑"></button><button class="sw" data-c="#C0392B" style="background:#C0392B" aria-label="빨강"></button>
         <button id="er">지우개</button><button id="un">되돌리기</button><button id="cl">모두 지우기</button></div>
