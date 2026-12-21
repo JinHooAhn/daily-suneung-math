@@ -73,7 +73,7 @@ $$\overline{\mathrm{DP}}=5$$`,
     }
   },
    {
-  date: '2026-12-14',
+  date: '2026-12-19',
   type: 'sub',
   source: '',
   q: String.raw`\(\overline{\mathrm{AB}}=\overline{\mathrm{AC}}\)이고 \(\overline{\mathrm{BC}}=12\)인 이등변삼각형 ABC가 있다. 그림과 같이 삼각형 ABC의 내접원의 중심을 O라 하고, 내접원의 반지름의 길이가 3일 때, 삼각형 ABC의 둘레의 길이를 구하시오.`,
