@@ -8,6 +8,26 @@
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
    {
+  date: '2026-12-23',
+  type: 'mc',
+  source: '2025 6월 모평<br>공통 10번의 변형',
+  q: String.raw`삼각형 ABC가 다음 조건을 만족할 때, \(\cos A\)의 값은?
+<div class="box">(가) \(3\sin A=2\sin B\)<br>
+(나) \(\cos B=\cos C\)</div>`,
+  choices: [
+    String.raw`\(\dfrac{4}{9}\)`,
+    String.raw`\(\dfrac{5}{9}\)`,
+    String.raw`\(\dfrac{2}{3}\)`,
+    String.raw`\(\dfrac{7}{9}\)`,
+    String.raw`\(\dfrac{8}{9}\)`
+  ],
+  answer: 4,
+  solution: String.raw`세 변의 길이를 \(\overline{\mathrm{BC}}=a,\ \overline{\mathrm{AC}}=b,\ \overline{\mathrm{AB}}=c\)라 하자.<br>
+(가)에서 사인법칙에 의해 \(3a=2b\)이고, (나)에서 \(\angle\mathrm{B}=\angle\mathrm{C}\)이므로 \(b=c\)이다.<br>
+따라서 적당한 양수 \(k\)가 있어 \(a=2k,\ b=c=3k\)이다. 그러면
+$$\cos A=\frac{9k^{2}+9k^{2}-4k^{2}}{2\cdot 3k\cdot 3k}=\frac{7}{9}$$`
+},
+   {
   date: '2026-12-22',
   type: 'mc',
   source: '2025 수능<br>공통 5번의 변형',
