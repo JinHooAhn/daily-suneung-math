@@ -8,6 +8,24 @@
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
    {
+  date: '2026-12-26',
+  type: 'mc',
+  source: '2025 10월 고1 학평<br>13번의 변형',
+  q: String.raw`\(x\)에 대한 연립부등식
+$$\begin{cases} x^{2}\ge 9n^{2} \\ x^{2}-nx-12n^{2}\le 0 \end{cases}$$
+을 만족시키는 정수 \(x\)의 개수가 \(10\)이 되도록 하는 자연수 \(n\)의 값은?`,
+  choices: [String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, String.raw`\(10\)`, String.raw`\(12\)`],
+  answer: 3,
+  solution: String.raw`첫 번째 부등식 \(x^{2}\ge 9n^{2}\)을 풀면
+$$x\le -3n\quad\text{또는}\quad x\ge 3n$$
+두 번째 부등식은 인수분해하면 \((x+3n)(x-4n)\le 0\)이므로
+$$-3n\le x\le 4n$$
+두 부등식을 모두 만족시키는 \(x\)의 범위는
+$$x=-3n\quad\text{또는}\quad 3n\le x\le 4n$$
+\(3n\) 이상 \(4n\) 이하인 정수의 개수는 \(n+1\)이고, 여기에 \(x=-3n\)을 더하면 두 부등식을 모두 만족시키는 정수 \(x\)의 개수는 \(n+2\)이다.<br>
+\(n+2=10\)이므로 \(n=8\)`
+},
+   {
   date: '2026-12-25',
   type: 'mc',
   source: '2024 5월 학평<br>공통 14번의 변형',
