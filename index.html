@@ -107,7 +107,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const L=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
-const list=(window.PROBLEMS||[]).filter(p=>p.date<=today||location.search==='?preview').sort((a,b)=>a.date<b.date?-1:1);
+const list=(window.PROBLEMS||[]).filter(p=>p.date<=today||location.search==='?sneakpreview').sort((a,b)=>a.date<b.date?-1:1);
 const tx=el=>{window.MathJax&&MathJax.typesetPromise?MathJax.typesetPromise([el]):setTimeout(()=>tx(el),120)};
 const CIR=['①','②','③','④','⑤'];
 const dayBefore=d=>new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);
