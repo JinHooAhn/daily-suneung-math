@@ -8,6 +8,72 @@
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
    {
+  date: '2026-12-27',
+  type: 'mc',
+  source: '2027 수능<br>기하 27번의 변형',
+  q: String.raw`그림과 같이 한 변의 길이가 \(4\)인 정육각형을 밑면으로 하는 육각기둥 \(\mathrm{ABCDEF}\text{-}\mathrm{GHIJKL}\)이 있다. 선분 \(\mathrm{EF}\)의 중점 \(\mathrm{M}\)에 대하여 삼각형 \(\mathrm{MGI}\)의 넓이가 \(14\sqrt{3}\)일 때, 육각기둥의 높이의 값은?
+{fig}`,
+  choices: [String.raw`\(2\sqrt{6}\)`, String.raw`\(5\)`, String.raw`\(\sqrt{26}\)`, String.raw`\(3\sqrt{3}\)`, String.raw`\(2\sqrt{7}\)`],
+  answer: 1,
+  solution: String.raw`\(\mathrm{M}\)에서 \(\mathrm{LK}\)에 내린 수선의 발을 \(\mathrm{N}\), \(\mathrm{GI}\)에 내린 수선의 발을 \(\mathrm{P}\)라 하자.
+{fig1}
+\(\mathrm{N}\)은 \(\mathrm{LK}\)의 중점이고, 삼수선의 정리에 의해 \(\mathrm{NP}\)는 \(\mathrm{GI}\)에 수직이며 삼각형 \(\mathrm{MNP}\)는 직각삼각형이다.<br>
+밑면인 정육각형 \(\mathrm{GHIJKL}\)에 집중하면, 삼각형 \(\mathrm{GHI}\)에서 코사인법칙에 의해
+$$\overline{\mathrm{GI}}^{2}=4^{2}+4^{2}-2\cdot 4\cdot 4\cos 120^{\circ}=48,\quad \overline{\mathrm{GI}}=4\sqrt{3}$$
+정육각형의 중심을 \(\mathrm{O}\), 두 직선 \(\mathrm{HK}\), \(\mathrm{GI}\)의 교점을 \(\mathrm{Q}\)라 하면 \(\mathrm{HK}\perp\mathrm{GI}\)이고
+$$\overline{\mathrm{KQ}}=\overline{\mathrm{KO}}+\overline{\mathrm{OQ}}=4+2=6$$
+\(\overline{\mathrm{KN}}=2\), \(\angle\mathrm{NKQ}=60^{\circ}\)이므로
+$$\overline{\mathrm{NP}}=\overline{\mathrm{KQ}}-\overline{\mathrm{KN}}\cos 60^{\circ}=6-1=5$$
+육각기둥의 높이를 \(h\)라 하면 \(\overline{\mathrm{MN}}=h\)이므로
+$$\overline{\mathrm{MP}}=\sqrt{h^{2}+25}$$
+삼각형 \(\mathrm{MGI}\)의 넓이가 \(14\sqrt{3}\)이므로
+$$\frac{1}{2}\cdot 4\sqrt{3}\cdot\sqrt{h^{2}+25}=14\sqrt{3}$$
+\(\sqrt{h^{2}+25}=7\)에서 \(h^{2}=24\)이므로 \(h=2\sqrt{6}\)<br>
+정답: ①`,
+  ...(() => {
+    const R = 4, h = 2*Math.sqrt(6);
+    const e = 24*Math.PI/180, a0 = 134;
+    const V = k => { const t = (a0 + 60*k)*Math.PI/180; return [R*Math.cos(t), R*Math.sin(t)]; };
+    const pr = ([u,v], z) => [u, z*Math.cos(e) + v*Math.sin(e)];
+    const top = [0,1,2,3,4,5].map(k => pr(V(k), h));
+    const bot = [0,1,2,3,4,5].map(k => pr(V(k), 0));
+    const [A,B,C,D,E,F] = top, [G,H,I,J,K,L] = bot;
+    const M = [(E[0]+F[0])/2, (E[1]+F[1])/2];
+    // 밑면 위의 N(LK의 중점)과 P(N에서 GI에 내린 수선의 발)
+    const g = V(0), i2 = V(2), n2 = [(V(4)[0]+V(5)[0])/2, (V(4)[1]+V(5)[1])/2];
+    const dx = i2[0]-g[0], dy = i2[1]-g[1];
+    const t = ((n2[0]-g[0])*dx + (n2[1]-g[1])*dy)/(dx*dx+dy*dy);
+    const N = pr(n2, 0), P = pr([g[0]+t*dx, g[1]+t*dy], 0);
+    const line = (p,q) => x => p[1] + (q[1]-p[1])*(x-p[0])/(q[0]-p[0]);
+    const s = (p,q) => [...p,...q], d = (p,q) => [...p,...q,1];
+    const unit = (p,q) => { const x=q[0]-p[0], y=q[1]-p[1], n=Math.hypot(x,y); return [x/n,y/n]; };
+    const make = sol => ({
+      noax: 1, eq: 1, x: [-4.8,4.8], y: [-2.3,6.8],
+      shade: { a: G[0], b: M[0], f: line(G,M), g: x => x < I[0] ? line(G,I)(x) : line(I,M)(x) },
+      segs: [
+        s(A,B), s(B,C), s(C,D), s(D,E), s(E,F), s(F,A),
+        s(B,H), s(C,I), s(D,J), s(E,K),
+        s(H,I), s(I,J), s(J,K),
+        s(G,I), s(I,M), s(G,M),
+        d(A,G), d(F,L), d(G,H), d(G,L), d(L,K),
+        ...(sol ? [d(M,N), d(N,P), s(M,P)] : [])
+      ],
+      ra: [[...L, ...unit(L,G), 0,1], [...L, ...unit(L,K), 0,1]],
+      tex: [
+        [...A,'\\mathrm{A}',-50,-100], [...B,'\\mathrm{B}',-100,-50],
+        [...C,'\\mathrm{C}',-50,-100], [...D,'\\mathrm{D}',-80,-100],
+        [...E,'\\mathrm{E}',0,-70],    [...F,'\\mathrm{F}',-50,-100],
+        [...G,'\\mathrm{G}',-100,-70], [...H,'\\mathrm{H}',-100,-50],
+        [...I,'\\mathrm{I}',-50,0],    [...J,'\\mathrm{J}',-50,0],
+        [...K,'\\mathrm{K}',0,-50],    [...L,'\\mathrm{L}',-50,0],
+        [...M,'\\mathrm{M}',0,-100],
+        ...(sol ? [[...N,'\\mathrm{N}',-50,20], [...P,'\\mathrm{P}',-50,-110]] : [])
+      ]
+    });
+    return { fig: make(false), solFigs: [make(true)] };
+  })()
+},
+   {
   date: '2026-12-26',
   type: 'mc',
   source: '2025 10월 고1 학평<br>13번의 변형',
