@@ -7,7 +7,7 @@
    - fig(선택): 그래프 옵션 / svg(선택): 직접 만든 <svg> 문자열
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
-   {
+  {
   date: '2026-12-27',
   type: 'mc',
   source: '2027 수능<br>기하 27번의 변형',
@@ -18,17 +18,18 @@ window.PROBLEMS = [
   solution: String.raw`\(\mathrm{M}\)에서 \(\mathrm{LK}\)에 내린 수선의 발을 \(\mathrm{N}\), \(\mathrm{GI}\)에 내린 수선의 발을 \(\mathrm{P}\)라 하자.
 {fig1}
 \(\mathrm{N}\)은 \(\mathrm{LK}\)의 중점이고, 삼수선의 정리에 의해 \(\mathrm{NP}\)는 \(\mathrm{GI}\)에 수직이며 삼각형 \(\mathrm{MNP}\)는 직각삼각형이다.<br>
-밑면인 정육각형 \(\mathrm{GHIJKL}\)에 집중하면, 삼각형 \(\mathrm{GHI}\)에서 코사인법칙에 의해
+밑면인 정육각형 \(\mathrm{GHIJKL}\)에 집중하자.
+{fig2}
+\(\overline{\mathrm{GI}}\)의 길이는 삼각형 \(\mathrm{GHI}\)에서 코사인법칙에 의해
 $$\overline{\mathrm{GI}}^{2}=4^{2}+4^{2}-2\cdot 4\cdot 4\cos 120^{\circ}=48,\quad \overline{\mathrm{GI}}=4\sqrt{3}$$
-정육각형의 중심을 \(\mathrm{O}\), 두 직선 \(\mathrm{HK}\), \(\mathrm{GI}\)의 교점을 \(\mathrm{Q}\)라 하면 \(\mathrm{HK}\perp\mathrm{GI}\)이고
-$$\overline{\mathrm{KQ}}=\overline{\mathrm{KO}}+\overline{\mathrm{OQ}}=4+2=6$$
-\(\overline{\mathrm{KN}}=2\), \(\angle\mathrm{NKQ}=60^{\circ}\)이므로
-$$\overline{\mathrm{NP}}=\overline{\mathrm{KQ}}-\overline{\mathrm{KN}}\cos 60^{\circ}=6-1=5$$
-육각기둥의 높이를 \(h\)라 하면 \(\overline{\mathrm{MN}}=h\)이므로
-$$\overline{\mathrm{MP}}=\sqrt{h^{2}+25}$$
-삼각형 \(\mathrm{MGI}\)의 넓이가 \(14\sqrt{3}\)이므로
-$$\frac{1}{2}\cdot 4\sqrt{3}\cdot\sqrt{h^{2}+25}=14\sqrt{3}$$
-\(\sqrt{h^{2}+25}=7\)에서 \(h^{2}=24\)이므로 \(h=2\sqrt{6}\)<br>
+그러면 삼각형 \(\mathrm{MGI}\)의 넓이가 \(14\sqrt{3}\)이므로
+$$\overline{\mathrm{MP}}=\frac{2\times 14\sqrt{3}}{\overline{\mathrm{GI}}}=\frac{28\sqrt{3}}{4\sqrt{3}}=7$$
+\(\mathrm{L}\)에서 \(\mathrm{PN}\)에 내린 수선의 발을 \(\mathrm{Q}\)라 하자.<br>
+\(\overline{\mathrm{PQ}}\)의 길이는 \(\overline{\mathrm{GL}}\)과 같아서 \(4\), \(\overline{\mathrm{QN}}\)의 길이는 삼각형 \(\mathrm{LNQ}\)에서 특수각을 쓰면 \(1\)이다.
+$$\overline{\mathrm{PN}}=\overline{\mathrm{PQ}}+\overline{\mathrm{QN}}=4+1=5$$
+직각삼각형 \(\mathrm{MNP}\)에 피타고라스 정리를 쓰면
+$$\overline{\mathrm{MN}}=\sqrt{7^{2}-5^{2}}=2\sqrt{6}$$
+따라서 육각기둥의 높이는 \(2\sqrt{6}\)이다.<br>
 정답: ①`,
   ...(() => {
     const R = 4, h = 2*Math.sqrt(6);
@@ -39,7 +40,6 @@ $$\frac{1}{2}\cdot 4\sqrt{3}\cdot\sqrt{h^{2}+25}=14\sqrt{3}$$
     const bot = [0,1,2,3,4,5].map(k => pr(V(k), 0));
     const [A,B,C,D,E,F] = top, [G,H,I,J,K,L] = bot;
     const M = [(E[0]+F[0])/2, (E[1]+F[1])/2];
-    // 밑면 위의 N(LK의 중점)과 P(N에서 GI에 내린 수선의 발)
     const g = V(0), i2 = V(2), n2 = [(V(4)[0]+V(5)[0])/2, (V(4)[1]+V(5)[1])/2];
     const dx = i2[0]-g[0], dy = i2[1]-g[1];
     const t = ((n2[0]-g[0])*dx + (n2[1]-g[1])*dy)/(dx*dx+dy*dy);
@@ -70,7 +70,27 @@ $$\frac{1}{2}\cdot 4\sqrt{3}\cdot\sqrt{h^{2}+25}=14\sqrt{3}$$
         ...(sol ? [[...N,'\\mathrm{N}',-50,20], [...P,'\\mathrm{P}',-50,-110]] : [])
       ]
     });
-    return { fig: make(false), solFigs: [make(true)] };
+
+    // 풀이 2: 밑면 정육각형 GHIJKL (2차원)
+    const r3 = Math.sqrt(3);
+    const g2 = [-2*r3,-2], h2 = [0,-4], i3 = [2*r3,-2], j2 = [2*r3,2], k2 = [0,4], l2 = [-2*r3,2];
+    const n3 = [-r3,3], p3 = [-r3,-2], q3 = [-r3,2];
+    const hex = {
+      noax: 1, eq: 1, x: [-4.8,4.8], y: [-4.8,4.8],
+      segs: [
+        s(g2,h2), s(h2,i3), s(i3,j2), s(j2,k2), s(k2,l2), s(l2,g2),
+        s(g2,i3), s(p3,n3), s(l2,q3)
+      ],
+      ra: [[...p3, 1,0, 0,1], [...q3, -1,0, 0,-1]],
+      tex: [
+        [...g2,'\\mathrm{G}',-110,-30], [...h2,'\\mathrm{H}',-50,10],
+        [...i3,'\\mathrm{I}',10,-30],   [...j2,'\\mathrm{J}',10,-70],
+        [...k2,'\\mathrm{K}',-50,-110], [...l2,'\\mathrm{L}',-110,-90],
+        [...n3,'\\mathrm{N}',-110,-100],[...p3,'\\mathrm{P}',-50,10],
+        [...q3,'\\mathrm{Q}',10,0]
+      ]
+    };
+    return { fig: make(false), solFigs: [make(true), hex] };
   })()
 },
    {
