@@ -7,6 +7,37 @@
    - fig(선택): 그래프 옵션 / svg(선택): 직접 만든 <svg> 문자열
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
+   {
+  date: '2026-12-30',
+  type: 'mc',
+  source: '2027 수능<br>확률과 통계 27번의 변형',
+  q: String.raw`정규분포 \(\mathrm{N}(1,\,\sigma^{2})\)을 따르는 확률변수 \(X\)에 대하여
+<div class="row">
+<div>$$\mathrm{P}\left(\frac{3}{2}\sigma\le X\le 2\sigma\right)=0.044$$
+일 때, \(\mathrm{P}\left(X\ge\dfrac{9}{7}\right)\)의 값을 오른쪽 표준정규분포표를 이용하여 구한 것은? (단, \(\sigma\)는 양수이다.)</div>
+<table class="ztb">
+<tr><th>\(z\)</th><th>\(\mathrm{P}(0\le Z\le z)\)</th></tr>
+<tr><td>\(0.5\)</td><td>\(0.1915\)</td></tr>
+<tr><td>\(1.0\)</td><td>\(0.3413\)</td></tr>
+<tr><td>\(1.5\)</td><td>\(0.4332\)</td></tr>
+<tr><td>\(2.0\)</td><td>\(0.4772\)</td></tr>
+<tr><td>\(2.5\)</td><td>\(0.4938\)</td></tr>
+</table>
+</div>`,
+  choices: ['0.0062', '0.0228', '0.0668', '0.1587', '0.3085'],
+  answer: 4,
+  solution: String.raw`표에서 \(z=2.0\)과 \(z=1.5\)일 때의 값의 차가 정확히 \(0.044\)이다.
+$$\mathrm{P}(1.5\le Z\le 2)=0.4772-0.4332=0.044$$
+이를 역표준화하면
+$$\mathrm{P}\left(1+\frac{3}{2}\sigma\le X\le 1+2\sigma\right)=0.044$$
+조건의 구간 \(\left[\dfrac{3}{2}\sigma,\ 2\sigma\right]\)는 이 구간과 길이가 같고 확률도 같다. 두 구간이 일치할 수는 없으므로, 두 구간은 평균 \(1\)에 대하여 대칭이다.
+$$\left[\frac{3}{2}\sigma,\ 2\sigma\right]=\left[1-2\sigma,\ 1-\frac{3}{2}\sigma\right]$$
+\(\dfrac{3}{2}\sigma=1-2\sigma\)에서 \(1=\dfrac{7}{2}\sigma\), 즉 \(\sigma=\dfrac{2}{7}\)이다.<br>
+따라서
+$$\mathrm{P}\left(X\ge\frac{9}{7}\right)=\mathrm{P}(X\ge 1+\sigma)=0.5-\mathrm{P}(0\le Z\le 1)$$
+$$=0.5-0.3413=0.1587$$
+정답: ④`
+},
   {
   date: '2026-12-27',
   type: 'mc',
