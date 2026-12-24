@@ -70,6 +70,11 @@ svg.plot{display:block;width:100%;height:auto}
 .row>div{flex:1 1 220px;min-width:0}
 .ml{width:max-content}
 .ml mjx-container[jax="SVG"]>svg{max-width:none}
+/* 스마트폰: 좌우 여백 줄이기 */
+@media (max-width:600px){
+  main{padding-left:.375rem;padding-right:.375rem}
+  section{padding-left:.75rem;padding-right:.75rem}
+  .box{padding-left:.8rem;padding-right:.8rem}
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
