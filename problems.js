@@ -29,7 +29,7 @@ $$a_{n+1}=\begin{cases} 2^{a_n} & (a_n\text{이 홀수인 경우}) \\[4pt] \dfra
 색칠된 부분 속 수들이 조건을 만족하는 자연수들이므로, 이들을 모두 합하면
 $$64+16+4+1+5+3+12=105$$`,
   ...(() => {
-    const X = c => 30 + c*46;    // 세로줄 위치 (간격 일정)
+    const X = c => 56 + c*40;    // 세로줄 위치 (간격 일정)
     const Y = r => 22 + r*40;    // 가로줄 위치 (간격 일정)
     const LEN = 20;              // 모든 화살표의 길이
     const make = (id, shade) => {
@@ -38,7 +38,8 @@ $$64+16+4+1+5+3+12=105$$`,
       const text = (v,x,y) => s += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink);font-size:22px;font-family:'Times New Roman',serif">${v}</text>`;
       const arrow = (p,q) => {
         const x1 = X(p[1]), y1 = Y(p[2]), x2 = X(q[1]), y2 = Y(q[2]);
-        const mx = (x1+x2)/2, my = (y1+y2)/2, k = LEN/2/Math.hypot(x2-x1, y2-y1);
+        const len = y1 === y2 ? LEN*Math.SQRT1_2 : LEN;   // 가로는 사선의 가로 길이만큼
+        const mx = (x1+x2)/2, my = (y1+y2)/2, k = len/2/Math.hypot(x2-x1, y2-y1);
         const hx = (x2-x1)*k, hy = (y2-y1)*k;
         s += `<line x1="${mx-hx}" y1="${my-hy}" x2="${mx+hx}" y2="${my+hy}" style="stroke:var(--ink);stroke-width:1" marker-end="url(#${id})"/>`;
       };
@@ -51,8 +52,8 @@ $$64+16+4+1+5+3+12=105$$`,
       ];
       [main, ...branches.map(b => b.slice(0,-1))].forEach(c => c.forEach(([v,i,j]) => text(v, X(i), Y(j))));
       [main, ...branches].forEach(c => c.slice(1).forEach((q,n) => arrow(c[n], q)));
-      text('…', X(0), Y(3)); text('…', X(10)+28, Y(8));
-      return `<svg viewBox="0 0 540 364" role="img" style="display:block;width:100%;max-width:540px;height:auto;margin:1rem auto">${s}</svg>`;
+      text('…', X(0)-36, Y(3)); text('…', X(10)+28, Y(8));
+      return `<svg viewBox="0 0 505 364" role="img" style="display:block;width:100%;max-width:505px;height:auto;margin:1rem auto">${s}</svg>`;
     };
     return { solFigs: [make('seq1', false), make('seq2', true)] };
   })()
