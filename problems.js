@@ -7,6 +7,59 @@
    - fig(선택): 그래프 옵션 / svg(선택): 직접 만든 <svg> 문자열
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
+   {
+  date: '2027-01-01',
+  type: 'short',
+  source: '2024 수능<br>공통 15번의 변형',
+  q: String.raw`첫째항이 자연수인 수열 \(\{a_n\}\)이 모든 자연수 \(n\)에 대하여
+$$a_{n+1}=\begin{cases} 2^{a_n} & (a_n\text{이 홀수인 경우}) \\[4pt] \dfrac{1}{2}a_n & (a_n\text{이 짝수인 경우}) \end{cases}$$
+를 만족할 때, \(a_7=1\)이 되도록 하는 모든 \(a_1\)의 값의 합은?`,
+  answer: 105,
+  solution: String.raw`점화식에 따라 수열이 어떻게 흘러가는지 경우를 나누어 살펴보자.<br><br>
+<b>경우 1) \(2\)의 거듭제곱</b><br>
+절반씩 값이 줄어들다가 \(1\)이 된 이후는 \(1\)과 \(2\)를 반복한다.<br>
+<b>경우 2) 홀수</b><br>
+즉시 \(2\)의 거듭제곱이 된 뒤 경우 1)과 동일하게 진행한다.<br>
+<b>경우 3) \(2\)의 거듭제곱이 아닌 짝수</b><br>
+\(2^{k}p\) 꼴이다. (\(k\)는 자연수, \(p\)는 \(1\)이 아닌 홀수) 절반씩 값이 줄어들다가 \(p\)가 된 이후는 경우 2)와 동일하게 진행한다.<br><br>
+이를 도식화하면 아래와 같다.
+{fig1}
+\(1\)이 두 칸씩 건너뛰며 반복한다는 점을 생각하면, 아래 그림에서 옅은 회색으로 칠해진 행을 첫째항으로 잡고 출발하면 \(a_7=1\)이 됨을 알 수 있다.
+{fig2}
+색칠된 부분 속 수들이 조건을 만족하는 자연수들이므로, 이들을 모두 합하면
+$$64+16+4+1+5+3+12=105$$`,
+  ...(() => {
+    const y = r => 30 + r*40;                       // r번째 행의 높이
+    const chain = (vals, x, r, dx) => vals.map((v,i) => [v, x + i*dx, y(r + i)]);
+    const make = (id, shade) => {
+      const chains = [
+        chain([256,128,64,32,16,8,4,2,1], 220, 0, 38),
+        chain([48,24,12,6,3],              30, 0, 76),
+        chain([20,10,5],                  106, 0, 76),
+        chain([7],                        182, 0, 76)
+      ];
+      const to = [null, chains[0][5], chains[0][3], chains[0][1]];   // 가지가 합류하는 수
+      let s = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" style="fill:none;stroke:var(--ink);stroke-width:1.3"/></marker></defs>`;
+      if (shade) [2,4,6,8].forEach(r => s += `<rect x="0" y="${y(r)-18}" width="650" height="36" style="fill:var(--shade)"/>`);
+      const arrow = (p,q) => {
+        const dx = q[1]-p[1], dy = q[2]-p[2], k = 18/Math.hypot(dx,dy);
+        s += `<line x1="${p[1]+dx*k}" y1="${p[2]+dy*k}" x2="${q[1]-dx*k}" y2="${q[2]-dy*k}" style="stroke:var(--ink);stroke-width:1" marker-end="url(#${id})"/>`;
+      };
+      const text = ([v,x,yy]) => s += `<text x="${x}" y="${yy}" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink);font-size:22px;font-family:'Times New Roman',serif">${v}</text>`;
+      chains.forEach((c,i) => {
+        c.forEach(text);
+        c.slice(1).forEach((q,j) => arrow(c[j], q));
+        if (to[i]) arrow(c[c.length-1], to[i]);
+      });
+      const one = chains[0][8], two = [2,562,y(7)], one2 = [1,600,y(8)];
+      [two, one2].forEach(text);
+      arrow(one, two); arrow(two, one2);
+      text(['…',632,y(8)]); text(['…',40,y(1)]);
+      return `<svg viewBox="0 0 650 375" role="img" style="display:block;width:100%;height:auto;margin:1rem 0">${s}</svg>`;
+    };
+    return { solFigs: [make('seq1', false), make('seq2', true)] };
+  })()
+},
 {
   date: '2026-12-31',
   type: 'short',
