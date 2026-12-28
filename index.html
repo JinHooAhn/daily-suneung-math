@@ -154,7 +154,7 @@ function show(){
   });
   const input=p.type==='mc'
     ?`<div class="ch" id="ch">${p.choices.map((c,k)=>`<button data-k="${k+1}">${CIR[k]} ${c}</button>`).join('')}</div>`
-    :`<div class="ans"><input id="in" readonly inputmode="none" autocomplete="off" aria-label="정답 입력"><span class="hint">0 이상 999 이하의 정수</span></div>
+    :`<div class="ans"><input id="in" readonly inputmode="none" autocomplete="off" aria-label="정답 입력"><span class="hint">1 이상 999 이하의 정수</span></div>
       <div class="kp" id="kp">${['1','2','3','4','5','6','7','8','9','지움','0','←'].map(k=>`<button class="${k.length>1||k==='←'?'fn':''}" data-k="${k}" aria-label="${k==='←'?'한 글자 지우기':k==='지움'?'모두 지우기':k}">${k}</button>`).join('')}</div>`;
   app.innerHTML=head+`<section>
     <div class="top"><h2>${p.type==='mc'?'객관식':'주관식'}</h2><div class="src">${p.source||''}</div></div>
