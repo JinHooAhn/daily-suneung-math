@@ -21,34 +21,38 @@ $$a_{n+1}=\begin{cases} 2^{a_n} & (a_n\text{이 홀수인 경우}) \\[4pt] \dfra
 <b>경우 2) 홀수</b><br>
 즉시 \(2\)의 거듭제곱이 된 뒤 경우 1)과 동일하게 진행한다.<br>
 <b>경우 3) \(2\)의 거듭제곱이 아닌 짝수</b><br>
-\(2^{k}p\) 꼴이다. (\(k\)는 자연수, \(p\)는 \(1\)이 아닌 홀수) 절반씩 값이 줄어들다가 \(p\)가 된 이후는 경우 2)와 동일하게 진행한다.<br><br>
+\(2^{k}p\) 꼴이다.(\(k\)는 자연수, \(p\)는 \(1\)이 아닌 홀수.) 절반씩 값이 줄어들다가 \(p\)가 된 이후는 경우 2)와 동일하게 진행한다.<br><br>
 이를 도식화하면 아래와 같다.
 {fig1}
-\(1\)이 두 칸씩 건너뛰며 반복한다는 점을 생각하면, 아래 그림에서 옅은 회색으로 칠해진 열을 첫째항으로 잡고 출발하면 \(a_7=1\)이 됨을 알 수 있다.
+\(1\)이 한 칸씩 건너뛰며 반복한다는 점을 생각하면, 아래 그림에서 옅은 회색으로 칠해진 열을 첫째항으로 잡고 출발하면 \(a_7=1\)이 됨을 알 수 있다.
 {fig2}
 색칠된 부분 속 수들이 조건을 만족하는 자연수들이므로, 이들을 모두 합하면
 $$64+16+4+1+5+3+12=105$$`,
   ...(() => {
-    const X = [48,108,160,207,250,291,329,365,400,434,469];   // 열의 위치
+    const X = c => 30 + c*46;    // 세로줄 위치 (간격 일정)
+    const Y = r => 22 + r*40;    // 가로줄 위치 (간격 일정)
+    const LEN = 20;              // 모든 화살표의 길이
     const make = (id, shade) => {
       let s = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" style="fill:none;stroke:var(--ink);stroke-width:1.3"/></marker></defs>`;
-      if (shade) [2,4,6,8,10].forEach(c => s += `<rect x="${X[c]-16}" y="0" width="32" height="360" style="fill:var(--shade)"/>`);
+      if (shade) [2,4,6,8,10].forEach(c => s += `<rect x="${X(c)-18}" y="0" width="36" height="364" style="fill:var(--shade)"/>`);
       const text = (v,x,y) => s += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink);font-size:22px;font-family:'Times New Roman',serif">${v}</text>`;
       const arrow = (p,q) => {
-        const dx = X[q[1]]-X[p[1]], dy = q[2]-p[2], k = 16/Math.hypot(dx,dy);
-        s += `<line x1="${X[p[1]]+dx*k}" y1="${p[2]+dy*k}" x2="${X[q[1]]-dx*k}" y2="${q[2]-dy*k}" style="stroke:var(--ink);stroke-width:1" marker-end="url(#${id})"/>`;
+        const x1 = X(p[1]), y1 = Y(p[2]), x2 = X(q[1]), y2 = Y(q[2]);
+        const mx = (x1+x2)/2, my = (y1+y2)/2, k = LEN/2/Math.hypot(x2-x1, y2-y1);
+        const hx = (x2-x1)*k, hy = (y2-y1)*k;
+        s += `<line x1="${mx-hx}" y1="${my-hy}" x2="${mx+hx}" y2="${my+hy}" style="stroke:var(--ink);stroke-width:1" marker-end="url(#${id})"/>`;
       };
-      // [수, 열, 높이]
-      const main = [[256,0,23],[128,1,68],[64,2,108],[32,3,148],[16,4,188],[8,5,224],[4,6,262],[2,7,300],[1,8,337],[2,9,300],[1,10,337]];
+      // [수, 세로줄 번호, 가로줄 번호]
+      const main = [[256,0,0],[128,1,1],[64,2,2],[32,3,3],[16,4,4],[8,5,5],[4,6,6],[2,7,7],[1,8,8],[2,9,7],[1,10,8]];
       const branches = [
-        [[7,0,108], main[1]],
-        [[20,0,186],[10,1,186],[5,2,186], main[3]],
-        [[48,0,258],[24,1,258],[12,2,258],[6,3,258],[3,4,258], main[5]]
+        [[7,0,2], main[1]],
+        [[20,0,4],[10,1,4],[5,2,4], main[3]],
+        [[48,0,6],[24,1,6],[12,2,6],[6,3,6],[3,4,6], main[5]]
       ];
-      [main, ...branches.map(b => b.slice(0,-1))].forEach(c => c.forEach(([v,i,y]) => text(v, X[i], y)));
-      [main, ...branches].forEach(c => c.slice(1).forEach((q,j) => arrow(c[j], q)));
-      text('…', 18, 140); text('…', 488, 320);
-      return `<svg viewBox="0 0 505 360" role="img" style="display:block;width:100%;max-width:505px;height:auto;margin:1rem auto">${s}</svg>`;
+      [main, ...branches.map(b => b.slice(0,-1))].forEach(c => c.forEach(([v,i,j]) => text(v, X(i), Y(j))));
+      [main, ...branches].forEach(c => c.slice(1).forEach((q,n) => arrow(c[n], q)));
+      text('…', X(0), Y(3)); text('…', X(10)+28, Y(8));
+      return `<svg viewBox="0 0 540 364" role="img" style="display:block;width:100%;max-width:540px;height:auto;margin:1rem auto">${s}</svg>`;
     };
     return { solFigs: [make('seq1', false), make('seq2', true)] };
   })()
