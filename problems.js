@@ -7,6 +7,97 @@
    - fig(선택): 그래프 옵션 / svg(선택): 직접 만든 <svg> 문자열
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
+   {
+  date: '2027-01-03',
+  type: 'mc',
+  source: '2026 3월 고1 학평<br>16번의 변형',
+  q: String.raw`그림과 같이 한 변의 길이가 \(2\)인 두 정육각형 \(\mathrm{ABCDEF}\), \(\mathrm{AGHIJK}\)가 있다. 점 \(\mathrm{G}\)가 정육각형 \(\mathrm{ABCDEF}\)의 내부에 있고 \(\angle\mathrm{BAG}=45^{\circ}\)일 때, 삼각형 \(\mathrm{AFH}\)의 넓이는?
+{fig}`,
+  choices: [String.raw`\(\sqrt{5}\)`, String.raw`\(\sqrt{6}\)`, String.raw`\(\sqrt{7}\)`, String.raw`\(2\sqrt{2}\)`, String.raw`\(3\)`],
+  answer: 2,
+  solution: String.raw`{fig1}
+두 정육각형의 내각이므로 \(\angle\mathrm{GAK}=\angle\mathrm{FAB}\)이다. 여기서 공통인 부분인 \(\angle\mathrm{FAG}\)를 빼면 \(\angle\mathrm{FAK}=\angle\mathrm{BAG}\)이므로
+$$\angle\mathrm{FAK}=45^{\circ}$$
+점 \(\mathrm{F}\)에서 두 직선 \(\mathrm{AK}\), \(\mathrm{AH}\)에 수선을 내리고, \(\mathrm{AH}\)에 내린 수선의 발을 \(\mathrm{L}\)이라 하자.<br>
+\(\angle\mathrm{HAK}=90^{\circ}\)이므로 작은 정사각형이 생긴다. 이 정사각형의 대각선 \(\mathrm{AF}\)의 길이가 \(2\)이므로
+$$\overline{\mathrm{FL}}=\sqrt{2}$$
+\(\overline{\mathrm{AH}}=2\sqrt{3}\)이므로 삼각형 \(\mathrm{AFH}\)의 넓이는
+$$\frac{1}{2}\times\overline{\mathrm{AH}}\times\overline{\mathrm{FL}}=\frac{1}{2}\times 2\sqrt{3}\times\sqrt{2}=\sqrt{6}$$
+정답: ②`,
+  ...(() => {
+    const rad = d => d*Math.PI/180;
+    const P = (r,d) => [r*Math.cos(rad(d)), r*Math.sin(rad(d))];
+    const add = (p,q) => [p[0]+q[0], p[1]+q[1]];
+    const A = [0,0], B = [2,0], C = add(B,P(2,60)), D = add(C,P(2,120)),
+          E = add(D,P(2,180)), F = P(2,120);
+    const G = P(2,45), H = add(G,P(2,105)), I = add(H,P(2,165)),
+          J = add(I,P(2,225)), K = P(2,165);
+    const s = (p,q) => [...p,...q];
+    const line = (p,q,x) => p[1] + (q[1]-p[1])*(x-p[0])/(q[0]-p[0]);
+    const arc = (r,d0,d1) => ({ p: t => P(r,t), t: [d0,d1] });
+    // AB의 길이를 나타내는 점선 호
+    const dim = [];
+    const dy = x => -0.3*x*(2-x);
+    [[0,0.8],[1.2,2]].forEach(([a,b]) => {
+      for (let i=0; i<11; i+=2) {
+        const x1 = a+(b-a)*i/11, x2 = a+(b-a)*(i+1)/11;
+        dim.push([x1,dy(x1),x2,dy(x2)]);
+      }
+    });
+    const make = sol => {
+      const L = P(Math.SQRT2,75), M = P(Math.SQRT2,165);
+      return {
+        noax: 1, eq: 1, x: [-2.9,3.5], y: [-0.65,4.35],
+        shade: { a: F[0], b: H[0], f: x => line(F,H,x), g: x => x < 0 ? line(F,A,x) : line(A,H,x) },
+        curves: [arc(0.4,0,45), ...(sol ? [arc(0.4,120,165)] : [])],
+        segs: [
+          s(A,B), s(B,C), s(C,D), s(D,E), s(E,F), s(F,A),
+          s(A,G), s(G,H), s(H,I), s(I,J), s(J,K), s(K,A),
+          s(A,H), s(F,H), ...dim,
+          ...(sol ? [[...F,...M,1], [...F,...L,1]] : [])
+        ],
+        ra: sol ? [
+          [...L, ...P(1,255), ...P(1,165)],
+          [...M, ...P(1,345), ...P(1,75)]
+        ] : [],
+        tex: [
+          [...A,'\\mathrm{A}',-50,10],   [...B,'\\mathrm{B}',-20,10],
+          [...C,'\\mathrm{C}',0,-50],    [...D,'\\mathrm{D}',0,-80],
+          [...E,'\\mathrm{E}',-90,-80],  [...F,'\\mathrm{F}',-110,-50],
+          [...G,'\\mathrm{G}',0,-50],    [...H,'\\mathrm{H}',10,-20],
+          [...I,'\\mathrm{I}',-90,-90],  [...J,'\\mathrm{J}',-110,-50],
+          [...K,'\\mathrm{K}',-100,-30],
+          [...P(0.75,22.5),'45^{\\circ}'],
+          [1,-0.3,'2'],
+          ...(sol ? [[...P(0.75,142.5),'45^{\\circ}'], [...L,'\\mathrm{L}',10,-50]] : [])
+        ]
+      };
+    };
+    return { fig: make(false), solFigs: [make(true)] };
+  })()
+},
+   {
+  date: '2027-01-02',
+  type: 'mc',
+  source: '2024 9월 고1 학평<br>15번의 변형',
+  q: String.raw`\(x\)에 대한 삼차방정식
+$$x^{3}+3x^{2}+(a-4)x-a=0$$
+의 서로 다른 실근의 개수가 \(2\)가 되도록 하는 모든 실수 \(a\)의 값의 합은?`,
+  choices: [String.raw`\(-2\)`, String.raw`\(-1\)`, String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2\)`],
+  answer: 2,
+  solution: String.raw`주어진 삼차방정식은 \(x=1\)을 해로 가진다. 이를 이용해 인수분해하면
+$$(x-1)(x^{2}+4x+a)=0$$
+서로 다른 실근의 개수가 \(2\)이므로 삼차방정식은 중근을 가진다.<br><br>
+<b>경우 1) 중근이 \(1\)일 때</b><br>
+\(x^{2}+4x+a=0\)이 \(x=1\)을 해로 가지므로, \(x=1\)을 대입한 값이 \(0\)이 된다.
+$$1+4+a=0,\qquad a=-5$$
+<b>경우 2) 중근이 \(1\)이 아닐 때</b><br>
+\(x^{2}+4x+a=0\)이 중근을 가져야 한다. 따라서 이차식이 완전제곱 꼴이어야 하고, \(a=4\)일 때 \((x+2)^{2}\)이 된다.<br>
+(또는 판별식 \(D=16-4a=0\)을 이용해 \(a\)를 찾을 수 있다.)<br><br>
+따라서 조건을 만족시키는 모든 실수 \(a\)의 값의 합은
+$$-5+4=-1$$
+정답: ②`
+},
 {
   date: '2027-01-01',
   type: 'short',
