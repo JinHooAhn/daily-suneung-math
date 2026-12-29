@@ -8,6 +8,31 @@
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
    {
+  date: '2027-01-04',
+  type: 'mc',
+  source: '2026 5월 학평<br>공통 5번의 변형',
+  q: String.raw`원점을 지나는 곡선 \(y=2^{x+a}+b\)의 점근선이 직선 \(y=-2\)일 때, \(a+b\)의 값은? (단, \(a\)와 \(b\)는 상수이다.)`,
+  choices: [String.raw`\(-1\)`, String.raw`\(-2\)`, String.raw`\(-3\)`, String.raw`\(-4\)`, String.raw`\(-5\)`],
+  answer: 1,
+  solution: String.raw`지수함수 \(y=2^{x}\)의 그래프의 점근선은 직선 \(y=0\)이다.<br>
+평행이동한 곡선의 점근선이 직선 \(y=-2\)이므로 그래프는 아래로 \(2\)만큼 움직였다. 따라서 \(b=-2\)이고, 곡선의 방정식은
+$$y=2^{x+a}-2$$
+이 곡선이 원점을 지나므로
+$$0=2^{a}-2,\qquad a=1$$
+따라서 곡선 \(y=2^{x+1}-2\)의 그래프는 다음과 같다.
+{fig1}
+$$a+b=1+(-2)=-1$$
+정답: ①`,
+  solFigs: [{
+    x: [-4, 2.5], y: [-3, 5], h: 420,
+    curves: [{ f: x => Math.pow(2, x + 1) - 2 }],
+    segs: [[-4,-2,2.5,-2,1]],
+    pts: [[0,0]],
+    tex: [[1.2, 2.6, 'y=2^{x+1}-2', -105, -50],
+          [1.6, -2, 'y=-2', -50, 0]]
+  }]
+},
+   {
   date: '2027-01-03',
   type: 'mc',
   source: '2026 3월 고1 학평<br>16번의 변형',
@@ -16,7 +41,7 @@ window.PROBLEMS = [
   choices: [String.raw`\(\sqrt{5}\)`, String.raw`\(\sqrt{6}\)`, String.raw`\(\sqrt{7}\)`, String.raw`\(2\sqrt{2}\)`, String.raw`\(3\)`],
   answer: 2,
   solution: String.raw`{fig1}
-두 정육각형의 내각이므로 \(\angle\mathrm{GAK}=\angle\mathrm{FAB}\)이다. 여기서 공통인 부분인 \(\angle\mathrm{FAG}\)를 빼면 \(\angle\mathrm{FAK}=\angle\mathrm{BAG}\)이므로
+두 정육각형의 내각이 같므로 \(\angle\mathrm{GAK}=\angle\mathrm{FAB}\)이다. 여기서 공통인 부분인 \(\angle\mathrm{FAG}\)를 빼면 \(\angle\mathrm{FAK}=\angle\mathrm{BAG}\)이므로
 $$\angle\mathrm{FAK}=45^{\circ}$$
 점 \(\mathrm{F}\)에서 두 직선 \(\mathrm{AK}\), \(\mathrm{AH}\)에 수선을 내리고, \(\mathrm{AH}\)에 내린 수선의 발을 \(\mathrm{L}\)이라 하자.<br>
 \(\angle\mathrm{HAK}=90^{\circ}\)이므로 작은 정사각형이 생긴다. 이 정사각형의 대각선 \(\mathrm{AF}\)의 길이가 \(2\)이므로
@@ -63,7 +88,7 @@ $$\frac{1}{2}\times\overline{\mathrm{AH}}\times\overline{\mathrm{FL}}=\frac{1}{2
         tex: [
           [...A,'\\mathrm{A}',-50,10],   [...B,'\\mathrm{B}',-20,10],
           [...C,'\\mathrm{C}',0,-50],    [...D,'\\mathrm{D}',0,-80],
-          [...E,'\\mathrm{E}',-90,-80],  [...F,'\\mathrm{F}',-110,-50],
+          [...E,'\\mathrm{E}',-110,-80],  [...F,'\\mathrm{F}',-110,-50],
           [...G,'\\mathrm{G}',0,-50],    [...H,'\\mathrm{H}',10,-20],
           [...I,'\\mathrm{I}',-90,-90],  [...J,'\\mathrm{J}',-110,-50],
           [...K,'\\mathrm{K}',-100,-30],
@@ -291,7 +316,7 @@ $$=0.5-0.3413=0.1587$$
   date: '2026-12-27',
   type: 'mc',
   source: '2027 수능<br>기하 27번의 변형',
-  q: String.raw`그림과 같이 한 변의 길이가 \(4\)인 정육각형을 밑면으로 하는 육각기둥 \(\mathrm{ABCDEF}\text{-}\mathrm{GHIJKL}\)이 있다. 선분 \(\mathrm{EF}\)의 중점 \(\mathrm{M}\)에 대하여 삼각형 \(\mathrm{MGI}\)의 넓이가 \(14\sqrt{3}\)일 때, 육각기둥의 높이의 값은?
+  q: String.raw`그림과 같이 한 변의 길이가 \(4\)인 정육각형을 밑면으로 하는 육각기둥 \(\mathrm{ABCDEF}\text{-}\mathrm{GHIJKL}\)이 있다. 선분 \(\mathrm{EF}\)의 중점 \(\mathrm{M}\)에 대하여 삼각형 \(\mathrm{MGI}\)의 넓이가 \(14\sqrt{3}\)일 때, 육각기둥의 높이는?
 {fig}`,
   choices: [String.raw`\(2\sqrt{6}\)`, String.raw`\(5\)`, String.raw`\(\sqrt{26}\)`, String.raw`\(3\sqrt{3}\)`, String.raw`\(2\sqrt{7}\)`],
   answer: 1,
