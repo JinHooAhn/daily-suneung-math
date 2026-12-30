@@ -54,7 +54,7 @@ $$a+b=1+(-2)=-1$$
   choices: [String.raw`\(\sqrt{5}\)`, String.raw`\(\sqrt{6}\)`, String.raw`\(\sqrt{7}\)`, String.raw`\(2\sqrt{2}\)`, String.raw`\(3\)`],
   answer: 2,
   solution: String.raw`{fig1}
-두 정육각형의 내각이 같므로 \(\angle\mathrm{GAK}=\angle\mathrm{FAB}\)이다. 여기서 공통인 부분인 \(\angle\mathrm{FAG}\)를 빼면 \(\angle\mathrm{FAK}=\angle\mathrm{BAG}\)이므로
+두 정육각형의 내각의 크기가 같으므로 \(\angle\mathrm{GAK}=\angle\mathrm{FAB}\)이다. 여기서 공통인 부분인 \(\angle\mathrm{FAG}\)를 빼면 \(\angle\mathrm{FAK}=\angle\mathrm{BAG}\)이므로
 $$\angle\mathrm{FAK}=45^{\circ}$$
 점 \(\mathrm{F}\)에서 두 직선 \(\mathrm{AK}\), \(\mathrm{AH}\)에 수선을 내리고, \(\mathrm{AH}\)에 내린 수선의 발을 \(\mathrm{L}\)이라 하자.<br>
 \(\angle\mathrm{HAK}=90^{\circ}\)이므로 작은 정사각형이 생긴다. 이 정사각형의 대각선 \(\mathrm{AF}\)의 길이가 \(2\)이므로
