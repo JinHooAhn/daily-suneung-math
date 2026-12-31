@@ -8,6 +8,45 @@
    ───────────────────────────────────────────── */
 window.PROBLEMS = [
    {
+  date: '2027-01-09',
+  type: 'mc',
+  source: '2025 10월 학평<br>미적 24번의 변형',
+  q: String.raw`$$\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n+k}$$
+의 값은?`,
+  choices: [String.raw`\(\ln\dfrac{3}{2}\)`, String.raw`\(\ln 2\)`, String.raw`\(\ln\dfrac{5}{2}\)`, String.raw`\(\ln 3\)`, String.raw`\(\ln\dfrac{7}{2}\)`],
+  answer: 2,
+  solution: String.raw`<b>직관적 풀이</b><br>
+합을 나열하면
+$$\frac{1}{n+1}+\frac{1}{n+2}+\cdots+\frac{1}{2n}$$
+이고, \(y=\dfrac{1}{x}\)의 그래프와 함께 좌표평면에 나타내면 아래와 같다.
+{fig1}
+직사각형의 넓이의 합은 \(n\)이 커질수록 곡선 아래의 넓이에 근사한다. 정적분으로 넓이를 구하면
+$$\int_{n}^{2n}\frac{1}{x}\,dx=\Big[\ln|x|\Big]_{n}^{2n}=\ln 2n-\ln n=\ln 2$$
+이 값은 \(n\)과 상관없이 \(\ln 2\)이므로 \(n\to\infty\)일 때 합의 극한값은 \(\ln 2\)이다.<br><br>
+<b>교과서적 풀이</b><br>
+정적분과 급수의 합 사이의 관계를 이용하면
+$$\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n+k}=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\frac{1}{1+\dfrac{k}{n}}$$
+$$=\int_{0}^{1}\frac{1}{1+x}\,dx=\Big[\ln|1+x|\Big]_{0}^{1}=\ln 2$$
+정답: ②`,
+  solFigs: [{
+    x: [-0.7, 9.2], y: [-0.06, 0.36], h: 320,
+    curves: [{ f: x => 1 / x, t: [2.85, 9] }],
+    shade: { a: 4, b: 8, f: x => x <= 5 ? 1/5 : x <= 6 ? 1/6 : x < 7 ? 0 : 1/8 },
+    segs: [
+      [4,0,4,1/5], [4,1/5,5,1/5], [5,0,5,1/5],
+      [5,1/6,6,1/6], [6,0,6,1/6],
+      [7,0,7,1/8], [7,1/8,8,1/8], [8,0,8,1/8]
+    ],
+    tex: [
+      [4,0,'\\scriptstyle n',-50,0], [5,0,'\\scriptstyle n+1',-50,0], [6,0,'\\scriptstyle n+2',-50,0],
+      [7,0,'\\scriptstyle 2n-1',-50,0], [8,0,'\\scriptstyle 2n',-50,0],
+      [4.5,0.07,'\\frac{1}{n+1}'], [5.5,0.07,'\\frac{1}{n+2}'], [7.5,0.06,'\\frac{1}{2n}'],
+      [6.5,0.06,'\\cdots'],
+      [3.2,0.3125,'y=\\dfrac{1}{x}',0,-50]
+    ]
+  }]
+},
+   {
   date: '2027-01-05',
   type: 'mc',
   source: '2023 4월 학평<br>공통 5번의 변형',
